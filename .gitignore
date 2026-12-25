@@ -1,0 +1,11 @@
+node_modules/
+web/
+*.zip
+*.dll
+*.exe
+studio.css
+studio.js
+*.png
+!logo.png
+!shop.png
+!screen.png
