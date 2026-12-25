@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Web.Script.Serialization;
 using System.Windows;
-[assembly:AssemblyVersion("1.0.0.0")]
+[assembly:AssemblyVersion("1.0.1.0")]
 partial class App {
  class Asset{public string name{get;set;}public string digest{get;set;}}
  class Release{public string tag_name{get;set;}public Asset[] assets{get;set;}}
@@ -17,11 +17,13 @@ partial class App {
         using(var net=new WebClient()){
             net.Headers["User-Agent"]="QunMessage/1.0";
             Status("正在检查 GitHub 更新…");
-            var raw=await net.DownloadStringTaskAsync("https://api.github.com/repos/fangyuan-video888/qun-message/releases/latest");
+            string raw;
+            try{raw=await net.DownloadStringTaskAsync("https://github.com/fangyuan-video888/qun-message/releases/latest/download/update.json");}
+            catch(WebException){raw=null;} if(raw==null){raw=await net.DownloadStringTaskAsync("https://api.github.com/repos/fangyuan-video888/qun-message/releases/latest");}
             var r=new JavaScriptSerializer().Deserialize<Release>(raw);
             Version v;
             if(!Version.TryParse(r.tag_name.TrimStart('v'),out v)||r.tag_name!="v"+v.ToString())throw new InvalidDataException();
-            if(v<=new Version("1.0.0")){Status("已是最新版本");return;}
+            if(v<=new Version("1.0.1")){Status("已是最新版本");return;}
             var asset=r.assets.Single(a=>a.name=="QunMessage.zip");
             if(cancel!=null)return;
             var save=new Microsoft.Win32.SaveFileDialog{Title="下载新版本 "+r.tag_name,FileName="QunMessage-"+r.tag_name+".zip",Filter="ZIP|*.zip"};
@@ -36,3 +38,4 @@ partial class App {
     finally{B("upgrade").IsEnabled=true;}
  }
 }
+
