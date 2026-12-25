@@ -566,6 +566,9 @@ partial class App {
 #else
         bool first;
         using(var mutex=new Mutex(true,@"Local\QunMessageAssistant.Release100",out first)){
+            if(!first&&Environment.GetCommandLineArgs().Contains("--updated")){
+                try{first=mutex.WaitOne(15000);}catch(AbandonedMutexException){first=true;}
+            }
             if(!first){MessageBox.Show("群消息助手已打开，请从任务栏切换。");return;}
             try{ui.Init();if(Environment.GetCommandLineArgs().Contains("--preview"))ui.main.ContentRendered+=ui.PreviewOnce;app.Run(ui.main);}catch(Exception e){MessageBox.Show("无法继续运行。"+e.Message,"群消息助手");}
         }
