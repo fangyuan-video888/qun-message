@@ -32,7 +32,7 @@
 <DockPanel>
 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,18">
 <Image Name="brand" Width="43" Height="43"/>
-<StackPanel Margin="11,0,0,0"><TextBlock Text="群消息助手" FontSize="19" FontWeight="Bold"/><Button Name="changes" Content="1.0.1 · 更新日志" Style="{StaticResource link}" FontSize="11" Padding="0,3" AutomationProperties.Name="更新日志" HorizontalAlignment="Left"/></StackPanel>
+<StackPanel Margin="11,0,0,0"><TextBlock Text="群消息助手" FontSize="19" FontWeight="Bold"/><Button Name="changes" Content="1.0.2 · 更新日志" Style="{StaticResource link}" FontSize="11" Padding="0,3" AutomationProperties.Name="更新日志" HorizontalAlignment="Left"/></StackPanel>
 </StackPanel>
 <StackPanel DockPanel.Dock="Bottom">
 <UniformGrid Columns="2" Margin="0,0,0,10"><Button Name="help" Content="使用说明" Style="{StaticResource link}" FontSize="12" Foreground="{DynamicResource muted}"/><Button Name="upgrade" Content="检查更新" Style="{StaticResource link}" FontSize="12" Foreground="{DynamicResource muted}"/></UniformGrid>

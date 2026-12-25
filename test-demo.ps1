@@ -24,7 +24,7 @@ function Press-Control($name){
  $obj.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
  Start-Sleep -Milliseconds 260
 }
-$app=Start-Process -FilePath (Resolve-Path ..\QunMessage-1.0.1\群消息助手.exe) -PassThru -WindowStyle Hidden
+$app=Start-Process -FilePath (Resolve-Path ..\QunMessage-1.0.2\群消息助手.exe) -PassThru -WindowStyle Hidden
 try{
  for($i=0;$i -lt 60;$i++){Start-Sleep -Milliseconds 200;$app.Refresh();if($app.MainWindowHandle -ne 0){break}}
  Start-Sleep -Milliseconds 600
@@ -60,6 +60,7 @@ try{
  "5/5 demo OK"
  Press-Control "知道了"
 }finally{if(!$app.HasExited){$app.CloseMainWindow()|Out-Null; if(!$app.WaitForExit(1000)){Stop-Process -Id $app.Id}}}
+
 
 
 
